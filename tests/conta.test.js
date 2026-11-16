@@ -166,3 +166,15 @@ test("deve lançar erro ao estornar um depósito já sacado", () => {
         { message: "saldo insuficiente para estornar", statusCode: 400 }
     )
 });
+
+
+test("deve lançar erro ao estornar a mesma transação duas vezes", () => {
+    const conta = criarConta("Fred")
+    depositar(conta.id, 100);
+    depositar(conta.id, 100);
+    const transacoes = buscarPorContaId(conta.id);
+    estornar(transacoes[0].id);
+    assert.throws(
+        () => estornar(transacoes[0].id)
+    )
+});

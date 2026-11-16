@@ -66,6 +66,10 @@ function estornar(transacaoId) {
     throw new AppError("transacao nao encontrada", 404);
   }
 
+  if (transacao.estornada) {
+    throw new AppError("transacao ja estornada", 400)
+  }
+
   const conta = buscarPorId(transacao.contaId);
 
   if (transacao.tipo === "deposito") {
@@ -77,6 +81,7 @@ function estornar(transacaoId) {
     conta.saldo = conta.saldo + transacao.valor;
   }
 
+  transacao.estornada = true
   salvar(conta)
   return conta
 }
@@ -84,7 +89,6 @@ function estornar(transacaoId) {
 function listarContas () {
     return listarTodas()
 }
-
 
 function transferir (origemId, destinoId, valor) {
     if (origemId === destinoId) {
