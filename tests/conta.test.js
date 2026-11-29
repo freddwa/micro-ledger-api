@@ -178,3 +178,10 @@ test("deve lançar erro ao estornar a mesma transação duas vezes", () => {
         () => estornar(transacoes[0].id)
     )
 });
+
+test("deve lançar erro ao estornar uma transação inexistente", () => {
+    assert.throws(
+        () => estornar("id-inexistente"),
+        { message: "transacao nao encontrada", statusCode: 404 }
+    )
+});
