@@ -186,3 +186,13 @@ test("deve lançar erro ao estornar uma transação inexistente", () => {
         { message: "transacao nao encontrada", statusCode: 404 }
     )
 });
+
+test("deve lançar erro ao passar do limite diário de saque", () => {
+    const conta = criarConta("Fred")
+    depositar(conta.id, 2000);
+    sacar(conta.id, 1000);
+    assert.throws(
+        () => sacar(conta.id, 1),
+        { message: "limite diario excedido", statusCode: 400 }
+    )
+});

@@ -4,12 +4,22 @@ import {salvar, buscarPorId, listarTodas} from '../repositories/contaRepository.
 import {buscarPorContaId, buscarPorId as buscarTransacaoPorId} from "../repositories/transacaoRepository.js"
 import {registrarTransacao} from "./transacaoService.js"
 
+const LIMITE_DIARIO = 1000
+
 class Conta {
     constructor (dono) {
     this.dono = dono;
     this.saldo = 0;
     this.id = crypto.randomUUID();
 }
+}
+
+
+function sacadoHoje(contaId) {
+    const hoje = new Date().toDateString()
+    return buscarPorContaId(contaId)
+        .filter(t => t.tipo === "saque" && t.data.toDateString() === hoje)
+        .reduce((total, t) => total + t.valor, 0)
 }
 
 function criarConta(dono) {
@@ -54,6 +64,9 @@ function sacar(id, valor) {
         throw new AppError("saldo insuficiente", 400)
     }
 
+        if (sacadoHoje(id) + valor > LIMITE_DIARIO) {
+        throw new AppError("limite diario excedido", 400)
+    }
     conta.saldo = conta.saldo - valor
     salvar(conta)
     registrarTransacao(id, "saque", valor)
