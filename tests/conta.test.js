@@ -175,7 +175,8 @@ test("deve lançar erro ao estornar a mesma transação duas vezes", () => {
     const transacoes = buscarPorContaId(conta.id);
     estornar(transacoes[0].id);
     assert.throws(
-        () => estornar(transacoes[0].id)
+        () => estornar(transacoes[0].id),
+        { message: "transacao ja estornada", statusCode: 400 }
     )
 });
 
