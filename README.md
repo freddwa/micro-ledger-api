@@ -1,6 +1,3 @@
-Aqui está o README completo, com as três mudanças. É só substituir tudo:
-
-````markdown
 # Micro-Ledger API
 
 API de processamento financeiro e micro-ledger, desenvolvida em **Node.js puro** (sem frameworks), como projeto de portfólio para praticar arquitetura em camadas, regras de negócio e construção de um servidor HTTP do zero.
@@ -109,14 +106,3 @@ Os testes ficam em `tests/conta.test.js` e cobrem:
 - **Transferir:** transferência válida e conta de destino inexistente
 
 Os testes de erro conferem a mensagem e o código de status do `AppError`, e não apenas se um erro foi lançado.
-````
-
-**Passo:** substitui o README, salva e roda:
-
-```
-git add README.md
-git commit -m "Atualiza README com rotas, regras e testes"
-git push
-```
-
-Depois abre o repositório no site do GitHub e confere se a página ficou formatada, com cada rota no seu bloco. Manda o resultado do `git push`.
